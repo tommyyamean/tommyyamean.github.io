@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>You’re invited to a pickup game · HoopLink</title>
+<meta property="og:title" content="You’re invited to a pickup game">
+<meta property="og:description" content="Tap to see the game and join on HoopLink.">
+<meta property="og:image" content="https://tommyyamean.github.io/icon.png">
+<meta name="apple-itunes-app" content="app-id=6840180430">
+<link rel="icon" href="../icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<main>
+  <img class="icon" src="../icon.png" alt="HoopLink app icon">
+  <h1>You’re invited to a pickup game</h1>
+  <p id="msg">Open it in HoopLink to see who’s playing and grab a spot.</p>
+  <a class="btn primary" id="open" href="hooplink://games">Open in HoopLink</a>
+  <a class="btn secondary" href="https://apps.apple.com/app/hooplink-pickup-basketball/id6840180430">Get HoopLink on the App Store</a>
+  <p class="small">New to HoopLink? Download it, sign up, then come back here and tap <strong>Open in HoopLink</strong>. Android coming soon.</p>
+</main>
+<script>
+  var id = new URLSearchParams(location.search).get('id') || '';
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    document.getElementById('open').href = 'hooplink://games/' + id.toLowerCase();
+  } else {
+    document.getElementById('msg').textContent = 'This link looks incomplete. Ask your friend to share the game again.';
+  }
+</script>
+</body>
+</html>
