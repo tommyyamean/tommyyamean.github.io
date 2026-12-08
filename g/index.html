@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>You’re invited to a pickup game · HoopLink</title>
 <meta property="og:title" content="You’re invited to a pickup game">
-<meta property="og:description" content="Tap to see the game and join on HoopLink.">
+<meta property="og:description" content="Tap to see the game and grab a spot on HoopLink.">
 <meta property="og:image" content="https://tommyyamean.github.io/icon.png">
 <meta name="apple-itunes-app" content="app-id=6840180430">
 <link rel="icon" href="../icon.png">
@@ -14,16 +14,51 @@
 <body>
 <main>
   <img class="icon" src="../icon.png" alt="HoopLink app icon">
-  <h1>You’re invited to a pickup game</h1>
+  <h1 id="title">You’re invited to a pickup game</h1>
+  <div class="card hide" id="card"></div>
   <p id="msg">Open it in HoopLink to see who’s playing and grab a spot.</p>
   <a class="btn primary" id="open" href="hooplink://games">Open in HoopLink</a>
   <a class="btn secondary" href="https://apps.apple.com/app/hooplink-pickup-basketball/id6840180430">Get HoopLink on the App Store</a>
   <p class="small">New to HoopLink? Download it, sign up, then come back here and tap <strong>Open in HoopLink</strong>. Android coming soon.</p>
 </main>
+<script src="../config.js"></script>
+<script src="../preview.js"></script>
 <script>
   var id = new URLSearchParams(location.search).get('id') || '';
   if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
-    document.getElementById('open').href = 'hooplink://games/' + id.toLowerCase();
+    id = id.toLowerCase();
+    document.getElementById('open').href = 'hooplink://games/' + id;
+    hooplinkRpc('game_preview', { p_game_id: id }).then(function (g) {
+      if (!g) return;
+      var card = document.getElementById('card');
+      var when = new Date(g.starts_at).toLocaleString([], { weekday: 'long', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+      var open = Math.max(0, g.max_players - g.players);
+      var html = '';
+      if (g.crew_name) html += '<span class="tag">👥 ' + esc(g.crew_name) + ' run</span>';
+      html += '<h2>' + esc(g.court_name) + (g.indoor ? ' (indoor)' : '') + '</h2>';
+      html += '<div class="row">🕒 ' + esc(when) + (g.weekly ? ' · every week' : '') + '</div>';
+      html += '<div class="row">🏀 ' + esc(g.skill) + (g.host_name ? ' · hosted by ' + esc(g.host_name) : '') + '</div>';
+      html += '<div class="row">👟 ' + g.players + ' of ' + g.max_players + ' in · ' + (open ? open + ' spot' + (open === 1 ? '' : 's') + ' left' : 'full') + '</div>';
+      html += '<div class="bar"><div class="fill" style="width:' + Math.min(100, Math.round(100 * g.players / g.max_players)) + '%"></div></div>';
+      if (g.latitude != null) {
+        var q = g.address ? encodeURIComponent(g.address) : g.latitude + ',' + g.longitude;
+        html += '<div class="row"><a href="https://maps.apple.com/?q=' + q + '">📍 Directions</a></div>';
+      }
+      card.innerHTML = html;
+      card.classList.remove('hide');
+      var past = new Date(g.starts_at).getTime() < Date.now() - 2 * 3600 * 1000;
+      if (g.cancelled) {
+        document.getElementById('title').textContent = 'This game was cancelled';
+        document.getElementById('msg').textContent = 'Get HoopLink to find another run near you.';
+      } else if (past) {
+        document.getElementById('title').textContent = 'This game already happened';
+        document.getElementById('msg').textContent = 'Get HoopLink to find the next run near you.';
+      } else if (g.crew_name) {
+        document.getElementById('msg').textContent = 'This is a crew run. Ask whoever sent it for the crew invite link, then open it in HoopLink.';
+      } else {
+        document.getElementById('msg').textContent = open ? 'Open it in HoopLink to grab a spot.' : 'It’s full right now. Open it in HoopLink in case a spot opens.';
+      }
+    });
   } else {
     document.getElementById('msg').textContent = 'This link looks incomplete. Ask your friend to share the game again.';
   }

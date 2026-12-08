@@ -9,3 +9,11 @@ a.primary{background:#17191C;color:#fff}
 a.secondary{background:#fff;color:#17191C}
 .small{font-size:14px;opacity:.9}
 .small a{color:#fff}
+.card{width:100%;background:#fff;color:#17191C;border-radius:18px;padding:18px;text-align:left;display:flex;flex-direction:column;gap:6px}
+.card h2{margin:0;font-size:24px;line-height:1.15}
+.card .row{font-size:16px;color:#3A3F46}
+.card .tag{display:inline-block;align-self:flex-start;background:#FFF1EA;color:#C24E1C;font-weight:700;font-size:14px;padding:4px 10px;border-radius:999px}
+.card .bar{height:8px;border-radius:99px;background:#ECEAE6;overflow:hidden;margin-top:4px}
+.card .fill{height:100%;background:#E8642B}
+.card a{color:#C24E1C;font-weight:700}
+.hide{display:none}

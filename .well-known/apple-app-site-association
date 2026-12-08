@@ -2,8 +2,19 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["X4UJ552X9T.com.tommyfarr.hooplink"],
-        "components": [{ "/": "/g/*", "comment": "Shared HoopLink games" }]
+        "appIDs": [
+          "X4UJ552X9T.com.tommyfarr.hooplink"
+        ],
+        "components": [
+          {
+            "/": "/g/*",
+            "comment": "Shared HoopLink games"
+          },
+          {
+            "/": "/c/*",
+            "comment": "HoopLink crew invites"
+          }
+        ]
       }
     ]
   }
