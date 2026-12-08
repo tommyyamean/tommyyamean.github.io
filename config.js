@@ -2,6 +2,6 @@
 // game or crew before someone downloads the app. These are the same public
 // values that ship inside the app (EXPO_PUBLIC_...). Never put the SECRET key here.
 window.HOOPLINK = {
-  supabaseUrl: 'PASTE_EXPO_PUBLIC_SUPABASE_URL_HERE',
+  supabaseUrl: 'https://skgykudkxizehqmizgcb.supabase.co/rest/v1/',
   publishableKey: 'PASTE_EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY_HERE',
 };
